@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block titulo %}ConectaMente | Conversa{% endblock %}
+
+{% block conteudo %}
+
+<meta http-equiv="refresh" content="5">
+
+<section class="chat">
+
+    <div class="chat-topo">
+
+        <div>
+            <span class="online"></span>
+
+            <strong>Participante anônimo</strong>
+
+            <p>
+                {% if papel == "estudante" %}
+                    Você está conversando com um ouvinte.
+                {% else %}
+                    Você está acolhendo um estudante.
+                {% endif %}
+            </p>
+        </div>
+
+        <span class="privado">🔒 Privado</span>
+
+    </div>
+
+
+    <div class="mensagens">
+
+        {% if mensagens %}
+
+            {% for mensagem in mensagens %}
+
+                {% if mensagem['remetente_id'] == usuario_id %}
+
+                    <div class="mensagem minha">
+
+                        <span>Você</span>
+
+                        <p>{{ mensagem['conteudo'] }}</p>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="mensagem outra">
+
+                        <span>Participante anônimo</span>
+
+                        <p>{{ mensagem['conteudo'] }}</p>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="inicio-chat">
+
+                <span>♡</span>
+
+                <h3>Conversa iniciada!</h3>
+
+                <p>
+                    Este é um espaço de respeito,
+                    escuta e acolhimento.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <form action="{{ url_for('enviar') }}"
+          method="POST"
+          class="enviar-mensagem">
+
+        <textarea
+            name="mensagem"
+            placeholder="Digite sua mensagem..."
+            maxlength="1000"
+            required></textarea>
+
+        <button type="submit" class="botao">
+            Enviar
+        </button>
+
+    </form>
+
+
+    <div class="finalizar">
+
+        <p>
+            Se desejar terminar o atendimento,
+            você pode encerrar a conversa a qualquer momento.
+        </p>
+
+        <form action="{{ url_for('encerrar') }}" method="POST">
+
+            <button type="submit" class="botao-encerrar">
+                Encerrar conversa
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

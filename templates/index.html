@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block titulo %}ConectaMente | Início{% endblock %}
+
+{% block conteudo %}
+
+<section class="hero">
+
+    <span class="etiqueta">VOCÊ NÃO ESTÁ SOZINHO</span>
+
+    <h1>Às vezes, tudo que precisamos é de alguém para ouvir.</h1>
+
+    <p>
+        Converse anonimamente com outro estudante.
+        Compartilhe seus sentimentos ou ofereça apoio.
+        Aqui, o respeito e a empatia vêm primeiro.
+    </p>
+
+</section>
+
+
+<section class="escolha">
+
+    <h2>Como deseja participar?</h2>
+
+    <p>Escolha como deseja contribuir neste momento.</p>
+
+
+    <div class="opcoes">
+
+        <form action="{{ url_for('entrar') }}" method="POST">
+
+            <input type="hidden"
+                   name="papel"
+                   value="estudante">
+
+            <div class="opcao">
+
+                <div class="icone">💬</div>
+
+                <h3>Preciso conversar</h3>
+
+                <p>
+                    Quero compartilhar meus sentimentos
+                    e receber apoio de alguém.
+                </p>
+
+                <button type="submit" class="botao">
+                    Buscar acolhimento
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <form action="{{ url_for('entrar') }}" method="POST">
+
+            <input type="hidden"
+                   name="papel"
+                   value="ouvinte">
+
+            <div class="opcao">
+
+                <div class="icone">♡</div>
+
+                <h3>Quero acolher</h3>
+
+                <p>
+                    Quero ouvir alguém, oferecer apoio
+                    e demonstrar empatia.
+                </p>
+
+                <button type="submit" class="botao-secundario">
+                    Oferecer acolhimento
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<section class="seguranca">
+
+    <h3>🔒 Sua privacidade é importante</h3>
+
+    <p>
+        Não solicitamos nome, e-mail ou matrícula.
+        As conversas são privadas e seu histórico será
+        apagado quando o atendimento terminar.
+    </p>
+
+    <p>
+        Esta plataforma oferece acolhimento entre pares,
+        não substituindo atendimento psicológico ou emergencial.
+    </p>
+
+</section>
+
+{% endblock %}

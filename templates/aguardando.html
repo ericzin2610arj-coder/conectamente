@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block titulo %}ConectaMente | Procurando{% endblock %}
+
+{% block conteudo %}
+
+<meta http-equiv="refresh" content="3">
+
+<section class="espera">
+
+    <div class="carregamento">♡</div>
+
+    <h1>Procurando alguém para conversar...</h1>
+
+    {% if papel == "estudante" %}
+
+        <p>
+            Estamos procurando um ouvinte disponível
+            para oferecer acolhimento.
+        </p>
+
+    {% else %}
+
+        <p>
+            Estamos procurando um estudante que
+            esteja buscando apoio emocional.
+        </p>
+
+    {% endif %}
+
+    <span class="status">
+        Você está na fila de espera.
+    </span>
+
+    <form action="{{ url_for('encerrar') }}" method="POST">
+
+        <button type="submit" class="botao-encerrar">
+            Cancelar busca
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

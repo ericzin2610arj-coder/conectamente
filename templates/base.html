@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %}ConectaMente{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="topo">
+
+        <div class="container topo-conteudo">
+
+            <a href="/" class="logo">
+                <span>♡</span> ConectaMente
+            </a>
+
+            <span class="subtitulo">
+                Rede anônima de apoio emocional
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+
+            {% for categoria, mensagem in mensagens %}
+
+                <div class="alerta {{ categoria }}">
+                    {{ mensagem }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+        {% block conteudo %}{% endblock %}
+
+    </main>
+
+
+    <footer>
+
+        <p>ConectaMente — Um espaço de escuta e acolhimento.</p>
+
+        <p>Projeto acadêmico | IFPI - Campus Piripiri</p>
+
+    </footer>
+
+</body>
+</html>

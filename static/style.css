@@ -1,0 +1,469 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+    color: #263c30;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* CABEÇALHO */
+
+.topo {
+    background: white;
+    padding: 20px 0;
+    border-bottom: 1px solid #e5ece7;
+}
+
+.topo-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: #28734b;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    font-size: 30px;
+}
+
+.subtitulo {
+    color: #78877d;
+    font-size: 13px;
+}
+
+/* APRESENTAÇÃO */
+
+.hero {
+    text-align: center;
+    padding: 75px 15px 55px;
+}
+
+.etiqueta {
+    color: #39865b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    max-width: 700px;
+    margin: 15px auto;
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+.hero p {
+    max-width: 620px;
+    margin: auto;
+    color: #738077;
+    font-size: 16px;
+}
+
+/* ESCOLHA */
+
+.escolha {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.escolha h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.escolha > p {
+    color: #78877d;
+    margin-bottom: 30px;
+}
+
+.opcoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.opcoes form {
+    display: flex;
+}
+
+.opcao {
+    width: 100%;
+    background: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    border: 1px solid #e5ece7;
+    transition: transform 0.2s;
+}
+
+.opcao:hover {
+    transform: translateY(-4px);
+}
+
+.icone {
+    font-size: 45px;
+    color: #39865b;
+    margin-bottom: 15px;
+}
+
+.opcao h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.opcao p {
+    color: #78877d;
+    min-height: 55px;
+    margin-bottom: 22px;
+}
+
+/* BOTÕES */
+
+.botao,
+.botao-secundario {
+    display: inline-block;
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 20px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    background: #327b53;
+    font-size: 14px;
+}
+
+.botao:hover {
+    background: #245d3e;
+}
+
+.botao-secundario {
+    background: #568c6b;
+}
+
+.botao-secundario:hover {
+    background: #39734f;
+}
+
+/* SEGURANÇA */
+
+.seguranca {
+    background: #e4f0e8;
+    border-left: 5px solid #39865b;
+    border-radius: 9px;
+    padding: 23px;
+    margin-bottom: 60px;
+}
+
+.seguranca h3 {
+    margin-bottom: 8px;
+}
+
+.seguranca p {
+    color: #627368;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* ESPERA */
+
+.espera {
+    max-width: 650px;
+    margin: 90px auto;
+    padding: 45px 30px;
+    text-align: center;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 20px #00000008;
+}
+
+.carregamento {
+    font-size: 65px;
+    color: #39865b;
+    margin-bottom: 15px;
+}
+
+.espera h1 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.espera p {
+    color: #78877d;
+    margin-bottom: 15px;
+}
+
+.status {
+    display: inline-block;
+    color: #39865b;
+    background: #e4f0e8;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin: 15px 0 25px;
+}
+
+/* CHAT */
+
+.chat {
+    max-width: 800px;
+    margin: 45px auto;
+    background: white;
+    border: 1px solid #e4eae6;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.chat-topo {
+    padding: 22px;
+    border-bottom: 1px solid #e5ece7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-topo p {
+    color: #819087;
+    font-size: 13px;
+}
+
+.online {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #45a66b;
+    margin-right: 8px;
+}
+
+.privado {
+    background: #e6f1e9;
+    color: #327b53;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* MENSAGENS */
+
+.mensagens {
+    min-height: 350px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 25px;
+    background: #f8faf8;
+}
+
+.mensagem {
+    width: fit-content;
+    max-width: 75%;
+    padding: 13px 17px;
+    margin-bottom: 17px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.mensagem span {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.mensagem p {
+    font-size: 15px;
+    white-space: pre-wrap;
+}
+
+.mensagem.minha {
+    margin-left: auto;
+    background: #dcefe2;
+    border-bottom-right-radius: 2px;
+}
+
+.mensagem.minha span {
+    color: #28734b;
+}
+
+.mensagem.outra {
+    margin-right: auto;
+    background: white;
+    border: 1px solid #e4eae6;
+    border-bottom-left-radius: 2px;
+}
+
+.mensagem.outra span {
+    color: #60776a;
+}
+
+/* INÍCIO DO CHAT */
+
+.inicio-chat {
+    text-align: center;
+    padding: 80px 15px;
+}
+
+.inicio-chat span {
+    color: #39865b;
+    font-size: 50px;
+}
+
+.inicio-chat h3 {
+    margin: 10px 0;
+}
+
+.inicio-chat p {
+    color: #819087;
+}
+
+/* ENVIO */
+
+.enviar-mensagem {
+    padding: 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    border-top: 1px solid #e5ece7;
+}
+
+.enviar-mensagem textarea {
+    flex: 1;
+    min-height: 55px;
+    max-height: 130px;
+    resize: vertical;
+    padding: 13px;
+    border: 1px solid #dce5df;
+    border-radius: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.enviar-mensagem .botao {
+    width: auto;
+    min-width: 100px;
+}
+
+/* ENCERRAMENTO */
+
+.finalizar {
+    padding: 20px;
+    text-align: center;
+    background: #f8faf8;
+}
+
+.finalizar p {
+    font-size: 13px;
+    color: #78877d;
+    margin-bottom: 12px;
+}
+
+.botao-encerrar {
+    background: #a54d4d;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.botao-encerrar:hover {
+    background: #853b3b;
+}
+
+/* ALERTAS */
+
+.alerta {
+    padding: 15px;
+    margin-top: 18px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.sucesso {
+    background: #dff3e5;
+    color: #246b3e;
+}
+
+.erro {
+    background: #fbe4e4;
+    color: #a52d2d;
+}
+
+.risco {
+    background: #fff0d6;
+    color: #80500c;
+    border: 1px solid #e8c77f;
+}
+
+/* RODAPÉ */
+
+footer {
+    background: #244d38;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .topo-conteudo {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .opcoes {
+        grid-template-columns: 1fr;
+    }
+
+    .chat {
+        margin: 25px auto;
+    }
+
+    .mensagem {
+        max-width: 90%;
+    }
+
+    .enviar-mensagem {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .enviar-mensagem .botao {
+        width: 100%;
+    }
+
+    .chat-topo {
+        gap: 10px;
+    }
+
+    .privado {
+        font-size: 10px;
+    }
+}
